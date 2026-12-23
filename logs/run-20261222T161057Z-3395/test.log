@@ -1,0 +1,65 @@
+Kernel: 7.0.0-48-generic; CPUs: 4
+make -C /lib/modules/7.0.0-48-generic/build M=/home/dang/sbpipe-project clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-48-generic'
+make[2]: Entering directory '/home/dang/sbpipe-project'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/dang/sbpipe-project'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-48-generic'
+make -C /lib/modules/7.0.0-48-generic/build M=/home/dang/sbpipe-project modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-48-generic'
+make[2]: Entering directory '/home/dang/sbpipe-project'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/dang/sbpipe-project'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-48-generic'
+PASS load/default capacity
+===== fifo =====
+PASS fifo
+===== wrap =====
+PASS wrap
+===== partial =====
+PASS partial
+===== blocking_read =====
+PASS blocking_read
+===== eof_wake =====
+PASS eof_wake
+===== blocking_write =====
+PASS blocking_write
+===== atomic_write =====
+PASS atomic_write
+===== nonblock =====
+PASS nonblock
+===== signal_read =====
+PASS signal_read
+===== signal_write =====
+PASS signal_write
+===== fault_read =====
+PASS fault_read
+===== fault_write =====
+PASS fault_write
+===== poll =====
+PASS poll
+===== seek =====
+PASS seek
+===== independent =====
+PASS independent
+===== stress =====
+writer 0: sent=13150809 received=13150809
+writer 1: sent=13618516 received=13618516
+writer 2: sent=13553005 received=13553005
+writer 3: sent=14061822 received=14061822
+stress: 4 writers + 4 readers, 60.08 seconds, 54384152 records, 3480585728 bytes
+PASS stress
+rmmod: ERROR: Module sbpipe is in use
+PASS unload refused while open
+PASS unload cleanup
+PASS custom
+PASS kernel log
+Results: 20 passed, 0 failed (excluding kernel log)
+Logs: logs/run-20261222T161057Z-3395
+FINAL EXIT CODE: 0

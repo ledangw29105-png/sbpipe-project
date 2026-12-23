@@ -1,0 +1,7 @@
+[ 1246.465729] sbpipe: unregistered
+[ 1246.480687] sbpipe: registered sbpipe0 (major=239, minor=0)
+[ 1246.480713] sbpipe: registered sbpipe1 (major=239, minor=1)
+[ 1307.931553] sbpipe: unregistered
+[ 1307.952463] sbpipe: registered sbpipe0 (major=239, minor=0)
+[ 1307.952499] sbpipe: registered sbpipe1 (major=239, minor=1)
+[ 1307.962213] sbpipe: unregistered

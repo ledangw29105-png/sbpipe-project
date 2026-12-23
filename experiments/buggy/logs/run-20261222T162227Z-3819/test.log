@@ -1,0 +1,62 @@
+Kernel: 7.0.0-48-generic; CPUs: 4
+make -C /lib/modules/7.0.0-48-generic/build M=/home/dang/sbpipe-buggy clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-48-generic'
+make[2]: Entering directory '/home/dang/sbpipe-buggy'
+make[2]: Leaving directory '/home/dang/sbpipe-buggy'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-48-generic'
+make -C /lib/modules/7.0.0-48-generic/build M=/home/dang/sbpipe-buggy modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-48-generic'
+make[2]: Entering directory '/home/dang/sbpipe-buggy'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/dang/sbpipe-buggy'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-48-generic'
+PASS load/default capacity
+===== fifo =====
+PASS fifo
+===== wrap =====
+PASS wrap
+===== partial =====
+PASS partial
+===== blocking_read =====
+FAIL tests/test_sbpipe.c:36: j->ret==expected (errno=0)
+FAIL blocking_read (exit=1)
+===== eof_wake =====
+FAIL tests/test_sbpipe.c:38: !atomic_load(&j.done) (errno=0)
+FAIL eof_wake (exit=1)
+===== blocking_write =====
+PASS blocking_write
+===== atomic_write =====
+PASS atomic_write
+===== nonblock =====
+PASS nonblock
+===== signal_read =====
+PASS signal_read
+===== signal_write =====
+PASS signal_write
+===== fault_read =====
+PASS fault_read
+===== fault_write =====
+PASS fault_write
+===== poll =====
+PASS poll
+===== seek =====
+PASS seek
+===== independent =====
+PASS independent
+===== stress =====
+FAIL tests/test_sbpipe.c:63: n==sizeof r (errno=110)
+FAIL stress (exit=1)
+rmmod: ERROR: Module sbpipe is in use
+PASS unload refused while open
+PASS unload cleanup
+PASS custom
+PASS kernel log
+Results: 17 passed, 3 failed (excluding kernel log)
+Logs: logs/run-20261222T162227Z-3819
+FINAL EXIT CODE: 1

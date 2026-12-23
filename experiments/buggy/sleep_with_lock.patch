@@ -1,0 +1,35 @@
+--- sbpipe.c
++++ sbpipe.c
+@@ -12,6 +12,7 @@
+ #include <linux/slab.h>
+ #include <linux/mutex.h>
+ #include <linux/wait.h>
++#include <linux/jiffies.h>
+ #include <linux/poll.h>
+ 
+ #define DEVICE_NAME  "sbpipe"
+@@ -98,13 +99,18 @@
+ 			ret = -EAGAIN;
+ 			goto out;
+ 		}
+-		mutex_unlock(&dev->lock);
+-		if (wait_event_interruptible(dev->read_queue,
++		/* INTENTIONAL BUG: sleep while holding mutex. */
++		ret = wait_event_interruptible_timeout(
++				dev->read_queue,
+ 				READ_ONCE(dev->count) > 0 ||
+-				READ_ONCE(dev->writers) == 0))
+-			return -ERESTARTSYS;
+-		if (mutex_lock_interruptible(&dev->lock))
+-			return -ERESTARTSYS;
++				READ_ONCE(dev->writers) == 0,
++				msecs_to_jiffies(1000));
++
++		if (ret <= 0) {
++			if (ret == 0)
++				ret = -ETIMEDOUT;
++			goto out;
++		}
+ 	}
+ 
+ 	n = min(len, dev->count);

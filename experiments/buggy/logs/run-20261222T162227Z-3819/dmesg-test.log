@@ -1,0 +1,7 @@
+[ 1934.332579] sbpipe_test_start_1797956547_3819
+[ 1935.869989] sbpipe: registered sbpipe0 (major=239, minor=0)
+[ 1935.870071] sbpipe: registered sbpipe1 (major=239, minor=1)
+[ 1940.087825] sbpipe: unregistered
+[ 1940.106582] sbpipe: registered sbpipe0 (major=239, minor=0)
+[ 1940.106611] sbpipe: registered sbpipe1 (major=239, minor=1)
+[ 1940.118802] sbpipe: unregistered
